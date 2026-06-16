@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Basic Calculator</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="calc_css.css">
+    </head>
+    <body>
+        <header id="head">
+            <h3>Basic Calculator</h3>
+        </header>
+        <form action="POST">
+        <section id="main" class="main">
+            <div id="calc">
+                <header class="display">
+                    <input id="display" readonly>
+                </header>
+                <section class="button">
+                    <div class="numbers">
+                        <button onclick = "appendToDisplay('7')" type="button" id="7" class="number">7</button>
+                        <button onclick = "appendToDisplay('8')" type="button" id="8" class="number">8</button>
+                        <button onclick = "appendToDisplay('9')" type="button" id="9" class="number">9</button>
+                        <button onclick = "appendToDisplay('4')" type="button" id="4" class="number">4</button>
+                        <button onclick = "appendToDisplay('5')" type="button" id="5" class="number">5</button>
+                        <button onclick = "appendToDisplay('6')" type="button" id="6" class="number">6</button>
+                        <button onclick = "appendToDisplay('1')" type="button" id="1" class="number">1</button>
+                        <button onclick = "appendToDisplay('2')" type="button" id="2" class="number">2</button>
+                        <button onclick = "appendToDisplay('3')" type="button" id="3" class="number">3</button>
+                        <button onclick = "appendToDisplay('0')" type="button" id="0" class="number">0</button>
+                        <button onclick = "appendToDisplay('00')" type="button" id="00" class="number">00</button>
+                        <button onclick = "appendToDisplay('.')" type="button" id="." class="number">.</button>
+                    </div>
+                    <div class="operations">
+                        <button onclick = "appendToDisplay('+')" type="button" id="add" class="operation" >+</button>
+                        <button onclick = "appendToDisplay('-')" type="button" id="sub" class="operation"  >-</button>
+                        <button onclick = "appendToDisplay('*')" type="button" id="mul" class="operation" >*</button>
+                        <button onclick = "appendToDisplay('/')" type="button" id="div" class="operation">/</button>
+                        <button type="button" id="clear" class="operation">C</button>
+                        <button onclick = "answer()" type="button" id="equal" class="operation">=</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+        </form>
+        <script src="calc_js.js"></script>
+    </body>
+</html>

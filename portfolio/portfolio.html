@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            text-decoration: none;
+            color: #ea580c;
+            color: rgb(255, 255, 255);
+        }
+        body{
+            background-color: black;
+        }
+        header{
+            width: 100%;
+            padding: 2rem 15% 2rem 8rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(black, rgba(0, 0, 0, 0));
+        }
+        span{
+            background: linear-gradient(240deg, rgb(102, 248, 100), rgb(127, 243, 150));
+            background-clip: text;
+            color: transparent;
+            text-shadow: 4px 4px 12px green;
+        }
+        nav a{
+            margin-left: 3rem;
+            border: 2px;
+            font-size: 105%;
+        }
+        nav a:hover{
+            color: rgb(114, 225, 114);
+            border-bottom: 2px solid rgb(114, 225, 114);
+            transition: 0.2s;
+        }
+        main section img{
+            width: 32vw;
+            border-radius: 50%;
+        }
+        #home{
+            margin: 0 10vh 0vh;
+            height: 100vh;
+            padding: 2% 8%;
+            padding-left: 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4%;
+        }
+        .MyImage{
+            box-shadow: 0px 0px 75px rgb(114, 225, 114);
+            animation: float 2s ease-in-out infinite;
+        }
+        .MyImage:hover{
+            box-shadow: 0px 0px 100px rgb(114, 225, 114);
+            transition: 0.5s;
+        }
+        .home-content{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .home-content h1{
+            font-size: 50px;
+        }
+        .home-content h3{
+            font-size: 30px;
+        }
+        .home-content p{
+            font-size: x-large;
+        }
+        .btn{
+            width: 50%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 4%;
+        }
+        .btn a{
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 10px;
+            font-size: large;
+        }
+        .btn a:hover , .resume-btn a:hover{
+            background-color:  rgb(114, 225, 114);
+            color: black;
+            box-shadow: 0 0 10px rgb(114, 225, 114);
+            border: black;
+            transform: scale(1.1);
+            transition: 0.3s;
+        }
+        #about{
+            height: 100vh;
+            padding: 10vh;
+            padding-top: 15vh;
+        }
+        .about-heading{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .about-content{
+            padding-top: 5vh;
+            font-size: 33px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        #skills{
+            height: 100vh;
+            padding: 15vh 15vh 0vh;
+        }
+        #skills :hover{
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+        .skill-header{
+            display: flex;
+            justify-content: center;
+        }
+        .skill-content{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5rem;
+            animation: float 2s ease-in-out infinite;
+        }
+        @keyframes float{
+            0%{
+                transform: translateY(-5px);
+            }
+            50%{
+                transform: translateY(5px)
+            }
+            100%{
+                transform: translateY(-5px);
+            }
+        }
+        .skill-content div{
+            width: 20vw;
+            height: 60vh;
+            border: 2px solid rgb(0, 0, 0);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 5rem;
+            box-shadow: 0 0 25px greenyellow;
+        }
+        .skill-content div li{
+            font-size: 30px;
+        }
+        #projects{
+            height: 100vh;
+            padding: 15vh 5% 5vh;
+        }
+        .project-header{
+            display: flex;
+            justify-content: center;
+        }
+        .proj-out{
+            margin: 5vh;
+            display: flex;
+            overflow-x: auto;
+        }
+        .proj-out::-webkit-scrollbar{
+            display: none;
+        }
+        .proj-in{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            animation: loop 10s infinite linear;
+        }
+        .project{
+            flex: 0 0 20vw;
+            height: 60vh;
+            border: 2px solid rgb(0, 0, 0);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1.5rem;
+            box-shadow: 0 0 25px greenyellow;
+        }
+        .proj-in :hover{
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+        @keyframes loop{
+            from {translate : 0;}
+            to {translate: -100%;}
+        }
+        .project > img{
+            width: 100%;
+            height: 50%;
+            border-radius: 5px;
+            padding-bottom: 2rem;
+        }
+        .project > img:hover{
+            transform: scale(1.1);
+            transition: 0.3s;
+        }
+        .proj-content{
+            height: 50%;
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 1rem;
+        }
+        .proj-content p {
+            font-size: x-large;
+        }
+        #resume{
+            height: 100vh;
+            padding: 12vh 5% 0;
+            
+        }
+        .resume-header{
+            display: flex;
+            justify-content: center;
+        }
+        .resume-box{
+            margin: 5vh 25%;
+            padding: 2vh 2%;
+            border: 2px solid black;
+            border-radius: 10px;
+            box-shadow: 0 0 30px greenyellow;
+            animation: float 2s ease-in-out infinite;
+        }
+        .resume-img{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .resume-box img{
+            border-radius: 5px;
+            height: 40vh;
+        }
+        .resume-content{
+            height: 25vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4vh;
+        }
+        .resume-btn{
+            width: 60%;
+            display: flex;
+            justify-content: space-between;
+
+        }
+        .resume-btn a{
+            padding: 2vh 4vh;
+            border: 2px solid white;
+            border-radius: 100px;
+        }
+        #contact{
+            height: 100vh;
+            padding: 15vh 10%;
+        }
+        .contact-header{
+            display: flex;
+            justify-content: center;
+        }
+        .contact-content{
+            margin: 3rem 10%;
+            border: 2px solid black;
+            border-radius: 10px;
+            box-shadow: 0 0 40px greenyellow;
+            height: 65vh;
+            padding: 3rem 15%;
+            animation: float 2s ease-in-out infinite;
+        }
+        .form-input{
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 1rem;
+        }
+        .form-input input{
+            width: 100%;
+            height: 3rem;
+            padding: 0 10px;
+            border-radius: 25px;
+            font-size: larger;
+            border: 2px solid white;
+            background-color: black;
+            box-shadow: 0 0 5px greenyellow;
+        }
+        .form-input input:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 10px greenyellow;
+            transition: 0.2s;
+        }
+        .form-input textarea{
+            width: 100%;
+            height: 10rem;
+            padding: 15px 10px;
+            border-radius: 25px;
+            font-size: larger;
+            border: 2px solid white;
+            background-color: black;
+            box-shadow: 0 0 5px greenyellow;
+        }
+        .form-input textarea:hover{
+            transform: scale(1.05);
+            box-shadow: 0 0 10px greenyellow;
+            transition: 0.2s;
+        }
+        .form-input button{
+            width: 35%;
+            height: 3rem;
+            background-color: black;
+            border: 2px solid white;
+            border-radius: 25px;
+            margin-bottom: 3rem;
+            font-size: larger;
+        }
+        .form-input button:hover{
+            background-color:  rgb(114, 225, 114);
+            color: black;
+            box-shadow: 0 0 10px rgb(114, 225, 114);
+            border: black;
+            transform: scale(1.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        textarea::-webkit-scrollbar{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <header class="header">
+        <h1>Rohith <span>Raja</span></h1>
+        <nav class="links">
+            <a href="#home">home</a>
+            <a href="#about">about</a>
+            <a href="#skills">skills</a>
+            <a href="#projects">projects</a>
+            <a href="#resume">resume</a>
+            <a href="#contact">contact</a>
+        </nav>
+    </header>
+
+
+
+    <main>
+
+
+        <section id="home">
+            <article class="home-content">
+            <h1>Hi I'm <span>Rohith</span></h1>
+            <h3>Computer Science & <span>Engineering Student</span></h3>
+            <p>I am passionate about technology, programming, and problem-solving. Currently exploring Python, web development, and modern technologies while building projects that help me learn and grow. Welcome to my digital portfolio</p>
+            <div class="btn">
+                <a href="#about">about me</a>
+                <a href="#contact">contact me</a>
+            </div>
+        </article>
+        <section>
+            <img class="MyImage" src="portfolio image.jpeg" alt="my image">
+            
+        </section>
+        </section>
+
+
+        <section id="about">
+            <div class="about-heading">
+                <h1>About <span>Me</span></h1>
+            </div>
+            <hr>
+            <div class="about-content">
+                <h4>Hello! I'm an aspiring <span>Computer Science & Engineering</span> student with a passion for technology, innovation, and problem-solving. I enjoy learning how things work, from programming to modern web development</h4>
+                <h4>My journey in programming started with <span>Python</span>, and I am currently expanding my skills in web development using <span>HTML</span>, <span>CSS</span>, and <span>JavaScript</span>. I love building projects that challenge me to learn new concepts and improve my creativity. Beyond coding, I am fascinated by science, space exploration, and emerging technologies. I believe in continuous learning and strive to grow both technically and personally every day.</h4>
+                <h4>My goal is to become a <span>Skilled Engineer</span> who can create meaningful solutions and contribute to the future of technology</h4>
+            </div>
+        </section>
+
+
+        <section id="skills">
+            <div class="skill-header">
+                <h1><span>Ski</span>lls</h1>
+            </div>
+            <hr>
+            <div class="skill-content">
+                <div class="web-dev">
+                    <h1>Web <span>Development</span></h1>
+                    <ul>
+                        <li>HTML <span>5</span></li>
+                        <li>CSS <span>3</span></li>
+                        <li>Java <span>Script</span></li>
+                        <li>Mongo <span>DB</span></li>
+                        <li>Node.<span>js</span></li>
+                    </ul>
+                </div>
+                <div class="pro-lan">
+                    <h1>Programming <span>Languages</span></h1>
+                    <ul>
+                        <li>Java</li>
+                        <li><span>Python</span></li>
+                        <li>C++</li>
+                        <li><span>Rust</span></li>
+                        <li>C</li>
+                    </ul>
+                </div>
+                <div class="oth-ski">
+                    <h1>Soft Skills & <span>Others</span></h1>
+                    <ul>
+                        <li>Communication</li>
+                        <li><span>Artificial Intelligence</span></li>
+                        <li>UI/UX design</li>
+                        <li><span>Machine Learning</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="projects">
+            <div class="project-header">
+                <h1><span>Pro</span>jects</h1>
+            </div>
+            <hr>
+            <div class="proj-out">
+                <div class="proj-in">
+                    <div class="project">
+                        <img src="to-do app.png" alt="todo app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Todo</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Python(Backend).</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="calc.png" alt="calculator app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Calculator</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Java Script.</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="banking app.png" alt="banking app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Banking</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Java(backend).</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="whether app.png" alt="Whether app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Whether</span> App</h1>
+                            <p>Using Artificial Intelligence.</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="landing page.png" alt="landing page">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Landing</span> Page</h1>
+                            <p>Using HTML 5, CSS 3.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div aria-hidden class="proj-in">
+                    <div class="project">
+                        <img src="to-do app.png" alt="todo app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Todo</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Python(Backend).</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="calc.png" alt="calculator app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Calculator</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Java Script.</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="banking app.png" alt="banking app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Banking</span> App</h1>
+                            <p>Using HTML 5, CSS 3, Java(backend).</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="whether app.png" alt="whether app">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Whether</span> App</h1>
+                            <p>Using Artificial Intelligence.</p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <img src="landing page.png" alt="landing page">
+                        <hr>
+                        <div class="proj-content">
+                            <h1><span>Landing</span> Page</h1>
+                            <p>Using HTML 5, CSS 3.</p>
+                        </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="resume">
+            <div class="resume-header">
+                <h1>Res<span>ume</span>
+                </h1>
+            </div>
+            <hr>
+            <div class="resume-box">
+                <div class="resume-img">
+                    <img src="resume.jpeg" alt="resume">
+                    <footer style="background: linear-gradient(to top, black,rgb(25, 25, 25),rgba(42, 37, 37, 0.488)); height: 5vh; z-index: 9; bottom: 25vh; width: 100%; position: absolute; padding-bottom: 17vh ;"></footer>
+                </div>
+            <div class="resume-content">
+                <h1><span>Get to know me?...</span></h1>
+                <div class="resume-btn">
+                    <a href="#contact">contact me</a>
+                    <a href="iiiii">Download Resume</a>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-header">
+                <h1>Send a <span>Message</span></h1>
+            </div>
+            <div class="contact-content">
+                <form class="form-input">
+                        <input type="text" placeholder="Name">
+                        <input type="email" placeholder="E-mail id">
+                        <textarea placeholder="Message"></textarea>
+                        <button>Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

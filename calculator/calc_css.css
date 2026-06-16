@@ -1,0 +1,101 @@
+body{
+    background: linear-gradient(to top left, rgb(183, 222, 247), rgb(176, 176, 232), rgb(150, 150, 224));
+}
+#head{
+    display: flex;
+    justify-content: center;
+    color: rgb(252, 224, 191);
+    font-family: cursive;
+    font-weight: 1000;
+    font-size: xx-large;
+    position: sticky;
+    top: 0;
+}
+section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+#calc{
+    height: 600px;
+    width: 750px;
+    background:linear-gradient(to top right, rgb(121, 115, 115),rgb(80, 64, 64));
+    border-radius : 15px;
+    box-shadow: 15px 15px 25px rgb(133, 121, 121);
+}
+.display{
+    height: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+#display{
+    padding: 0px 10px;
+    background-color: black;
+    color: antiquewhite;
+    font-size: 100px;
+    text-align: end;
+    height: 80%;
+    width: 90%;
+    border-radius: 25px;
+}
+.button{
+    height: 75%;
+    display: flex;
+    justify-content: space-evenly;
+    
+}
+.numbers{
+    height: 85%;
+    width: 60%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+}
+.number{
+    border-radius: 25px;
+    color: bisque;
+    font-family: cursive;
+    font-size: xx-large;
+    background: linear-gradient(to bottom right, black, rgb(106, 105, 105));
+    height: 80px;
+    width: 120px;
+}
+.number:hover{
+    background: linear-gradient(to bottom right, rgb(106, 105, 105),black);
+}
+.operations{
+    display : grid;
+    grid-template-columns: 1fr 1fr;
+    gap : 1em;
+    height: 85%;
+    justify-items: center;
+    align-items: center;
+}
+.operation{
+    height: 85%;
+    border-radius: 25px;
+    color: bisque;
+    font-family: cursive;
+    font-size: xx-large;
+    background: linear-gradient(to bottom right, rgb(213, 193, 62), rgba(255, 157, 0, 0.566));
+    width: 120px;
+}
+.operation:hover{
+    background: linear-gradient(to top right, rgb(255, 157, 0), rgba(255, 157, 0, 0.566));
+}
+#clear{
+    background: linear-gradient(to top right, rgb(213, 82, 62), rgba(255, 0, 0, 0.566));
+}
+#clear:hover{
+    background: linear-gradient(to bottom right, rgb(213, 82, 62), rgba(255, 0, 0, 0.566));
+}
+#equal{
+    background: linear-gradient(to top right, rgb(136, 226, 107), rgba(0, 255, 68, 0.566));
+}
+#equal:hover{
+    background: linear-gradient(to bottom right, rgb(136, 226, 107), rgba(0, 125557, 68, 0.566));
+}
